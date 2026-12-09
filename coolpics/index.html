@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,40 +6,78 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Cool Pics - A responsive photography gallery">
     <title>📷 Cool Pics</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
     <link rel="stylesheet" href="styles.css">
+    <script src="scripts.js" defer></script>
 </head>
 
 <body>
     <header>
         <h1>📷 Cool Pics</h1>
 
-        <button class="menu-button">Menu</button>
+        <button class="menu-button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="main-navigation">
+            <span class="visually-hidden">Menu</span>
+            ☰
+        </button>
 
-        <nav>
-            <a href="#">Home</a>
-            <a href="#">People</a>
-            <a href="#">Places</a>
-            <a href="#">About</a>
+        <nav id="main-navigation">
+            <a href="#home">Home</a>
+            <a href="#gallery">People</a>
+            <a href="#gallery">Places</a>
+            <a href="#about">About</a>
         </nav>
     </header>
 
-    <main>
+    <main id="home">
         <h2>Current Work</h2>
 
-        <section class="gallery">
-            <img src="https://picsum.photos/id/1015/600/600" alt="Mountain landscape">
-            <img src="https://picsum.photos/id/1016/600/600" alt="Mountain and lake">
-            <img src="https://picsum.photos/id/1025/600/600" alt="Dog">
-            <img src="https://picsum.photos/id/1035/600/600" alt="River and mountains">
-            <img src="https://picsum.photos/id/1043/600/600" alt="Forest landscape">
-            <img src="https://picsum.photos/id/1069/600/600" alt="Mountain scenery">
+        <section class="gallery" id="gallery">
+            <figure>
+                <img src="https://picsum.photos/id/1015/600/600"
+                    alt="Mountain landscape beside a lake">
+            </figure>
+
+            <figure>
+                <img src="https://picsum.photos/id/1016/600/600"
+                    alt="Mountain and lake">
+            </figure>
+
+            <figure>
+                <img src="https://picsum.photos/id/1025/600/600"
+                    alt="Dog looking at the camera">
+            </figure>
+
+            <figure>
+                <img src="https://picsum.photos/id/1035/600/600"
+                    alt="River and mountains">
+            </figure>
+
+            <figure>
+                <img src="https://picsum.photos/id/1043/600/600"
+                    alt="Forest landscape">
+            </figure>
+
+            <figure>
+                <img src="https://picsum.photos/id/1069/600/600"
+                    alt="Mountain scenery">
+            </figure>
         </section>
-        
     </main>
 
-    <footer>
-        <p>&copy; 2026 Cool Pics</p>
+    <footer id="about">
+        <p>&copy; 2026 Cool Pics | WDD 131</p>
     </footer>
+
+    <dialog class="viewer">
+        <button class="viewer-close" aria-label="Close image viewer">
+            &times;
+        </button>
+
+        <div class="viewer-content"></div>
+    </dialog>
 </body>
 </html>
-```

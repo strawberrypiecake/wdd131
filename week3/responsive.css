@@ -1,0 +1,92 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap");
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  color: #222;
+  background: #fff;
+}
+
+.site-header, main, footer {
+  max-width: 1000px;
+  margin: 1rem auto;
+  padding: 1rem;
+  border: 1px solid #ccc;
+  background: lightblue;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 { text-align: center; font-size: 1.6rem; margin: .25rem 0; }
+
+.menu-btn {
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  padding: .5rem;
+}
+
+.bar1, .bar2, .bar3 {
+  display: block;
+  width: 30px;
+  height: 4px;
+  margin: 5px 0;
+  background: #222;
+}
+
+.navigation {
+  display: none;
+  flex-basis: 100%;
+  flex-direction: column;
+}
+
+.navigation.open { display: flex; }
+
+.navigation a {
+  display: block;
+  padding: .8rem 1rem;
+  color: #111;
+  text-decoration: none;
+}
+
+.navigation a:hover, .navigation a:focus { color: #555; text-decoration: underline; }
+
+main > h2 { text-align: center; }
+
+.scripture-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+
+section {
+  margin: .5rem;
+  padding: 1.25rem;
+  border: 1px solid #ccc;
+  background: white;
+}
+
+section h2 { margin-top: 0; }
+
+footer { text-align: center; }
+
+@media screen and (min-width: 700px) {
+  .menu-btn { display: none; }
+  .navigation {
+    display: flex;
+    flex-basis: auto;
+    flex-direction: row;
+    justify-content: center;
+  }
+  .navigation a { padding: 1rem; }
+  .scripture-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scripture-grid section:first-child { grid-column: 1 / -1; }
+}
+
+@media screen and (min-width: 1000px) {
+  .scripture-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .scripture-grid section:first-child { grid-column: auto; }
+}

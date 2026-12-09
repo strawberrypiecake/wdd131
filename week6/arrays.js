@@ -1,35 +1,74 @@
+
+// Activity 1: Map - Create a list of steps
+
 const steps = ["one", "two", "three"];
+
 function listTemplate(step) {
-  return '<li>${step}</li>'; 
+  return `<li>${step}</li>`;
 }
-const stepsHtml = steps.map(listTemplate); // use map to convert the list from strings to HTML
-document.querySelector("#myList").innerHTML = stepshtml.join("");// set the innerHTML
 
-const grades = ["A", "B", "C"];
+const stepsHtml = steps.map(listTemplate);
 
-function convertToPoints(grades) {
-  switch(grades) {
-    case "A":
-      return 4;
-    case "B":
-      return 3;
-    case "C": 
-      return 2;
-    default: 
-      return 0;
+document.querySelector("#myList").innerHTML = stepsHtml.join("");
 
+
+// Activity 2: Map - Convert letter grades to GPA points
+
+const grades = ["A", "B", "A"];
+
+function convertGradeToPoints(grade) {
+  let points = 0;
+
+  if (grade === "A") {
+    points = 4;
+  } else if (grade === "B") {
+    points = 3;
+  } else if (grade === "C") {
+    points = 2;
+  } else if (grade === "D") {
+    points = 1;
   }
+
+  return points;
 }
-const gpaPoints = grades.map(convertToPoints); 
-console.log(gpaPoints);
 
-const fruit = ['watermelon', 'peach', 'apple', 'tomato', 'grape']
+const gpaPoints = grades.map(convertGradeToPoints);
 
-function testLength(item) {
-  if(item.length < 6) {
-    return true;
-  } else return false;
+document.querySelector("#gpaPoints").textContent =
+  `Grades: ${grades.join(", ")} | GPA Points: ${gpaPoints.join(", ")}`;
 
-  // return item.length < 6 ? true : false;
-}
-const shortFruit = fruit.filter(testLength);
+
+// Activity 3: Reduce - Calculate GPA
+
+const pointsTotal = gpaPoints.reduce((total, item) => {
+  return total + item;
+}, 0);
+
+const gpa = pointsTotal / gpaPoints.length;
+
+document.querySelector("#gpaResult").textContent =
+  `Total Points: ${pointsTotal} | GPA: ${gpa.toFixed(2)}`;
+
+
+// Activity 4: Filter - Find words smaller than 6 characters
+
+const words = ["watermelon", "peach", "apple", "tomato", "grape"];
+
+const shortWords = words.filter((word) => {
+  return word.length < 6;
+});
+
+document.querySelector("#shortWords").textContent =
+  `Short words: ${shortWords.join(", ")}`;
+
+
+// Activity 5: indexOf - Find the lucky number
+
+const myArray = [12, 34, 21, 54];
+
+const luckyNumber = 21;
+
+const luckyIndex = myArray.indexOf(luckyNumber);
+
+document.querySelector("#luckyNumber").textContent =
+  `Lucky number: ${luckyNumber} | Index: ${luckyIndex}`;

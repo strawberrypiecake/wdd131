@@ -1,31 +1,104 @@
 
 * {
-box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-font-size: 20px;
-max-width: 1280px;
-margin: auto;
-padding: 1em;
+  font-size: 20px;
+  max-width: 1280px;
+  margin: auto;
+  padding: 1em;
 }
 
-img {
-max-width: 100%;
+/* Navigation */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
 .main-nav {
-list-style-type: none;
+  list-style-type: none;
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  padding: 0;
 }
 
-<ul>
-  <li><a href="default.asp">Home</a></li>
-  <li><a href="news.asp">News</a></li>
-  <li><a href="contact.asp">Contact</a></li>
-  <li><a href="about.asp">About</a></li>
-</ul>
-
-hr{
-margin-top: 50px;
+.main-nav a {
+  text-decoration: none;
 }
-              
+
+/* Main sections */
+main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 50px;
+}
+
+.media-card-container {
+  flex: 1 1 300px;
+}
+
+.gallery-container {
+  flex: 2 1 500px;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Media cards */
+.media-card {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.media-card-image {
+  flex: 1;
+}
+
+.media-card-content {
+  flex: 1;
+}
+
+.media-card-content h3 {
+  margin-top: 0;
+}
+
+hr {
+  margin-top: 50px;
+}
+
+/* Gallery */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.gallery .media-card {
+  flex: 1 1 220px;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .main-nav {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .media-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -11,127 +11,164 @@ const ticketBox = document.querySelector("#ticket");
 
 const ACCESS_CODE = "EVENT131";
 
+// Get today's date
 function getToday() {
-  const today = new Date();
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, "0");
-  const day = String(today.getDate()).padStart(2, "0");
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
 
-  return `${year}-${month}-${day}`;
+    return `${year}-${month}-${day}`;
 }
 
-dateInput.min = getToday();
+// Set the earliest date to tomorrow
+function getTomorrow() {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
 
+    const year = tomorrow.getFullYear();
+    const month = String(tomorrow.getMonth() + 1).padStart(2, "0");
+    const day = String(tomorrow.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+dateInput.min = getTomorrow();
+
+// Show the correct field for Student or Guest
 function updateIdentityField() {
-  const type = typeSelect.value;
+    const type = typeSelect.value;
 
-  identityField.hidden = !type;
-  identityInput.disabled = !type;
-  identityInput.value = "";
+    identityInput.value = "";
+    identityField.hidden = !type;
+    identityInput.disabled = !type;
+    identityInput.required = Boolean(type);
 
-  if (type === "student") {
-    identityLabel.textContent = "Student I#";
-    identityInput.placeholder = "Enter your 9-digit Student I#";
-    identityInput.maxLength = 9;
-    identityInput.minLength = 9;
-    identityInput.pattern = "[0-9]{9}";
-    identityHelp.textContent = "Enter exactly 9 digits.";
-  }
+    if (type === "student") {
+        identityLabel.textContent = "Student I#";
+        identityInput.placeholder = "Enter your 9 digit Student I#";
+        identityInput.maxLength = 9;
+        identityInput.minLength = 9;
+        identityInput.pattern = "[0-9]{9}";
+        identityHelp.textContent = "Enter exactly 9 digits.";
+    }
 
-  if (type === "guest") {
-    identityLabel.textContent = "Access Code";
-    identityInput.placeholder = "Enter access code";
-    identityInput.maxLength = 8;
-    identityInput.minLength = 8;
-    identityInput.pattern = "EVENT131";
-    identityHelp.textContent = "Enter EVENT131.";
-  }
+    if (type === "guest") {
+        identityLabel.textContent = "Access Code";
+        identityInput.placeholder = "Enter access code";
+        identityInput.maxLength = 8;
+        identityInput.minLength = 8;
+        identityInput.pattern = "EVENT131";
+        identityHelp.textContent = "Enter the code EVENT131.";
+    }
 }
 
-typeSelect.addEventListener("change", updateIdentityField);
+typeSelect.addEventListener("change", function() {
+    updateIdentityField();
+    errorsBox.hidden = true;
+    ticketBox.hidden = true;
+});
 
+// Display error messages
 function showErrors(messages) {
-  errorsBox.replaceChildren();
+    errorsBox.replaceChildren();
 
-  const heading = document.createElement("strong");
-  heading.textContent = "Please fix these errors:";
+    const heading = document.createElement("strong");
+    heading.textContent = "Please fix these errors:";
 
-  const list = document.createElement("ul");
+    const list = document.createElement("ul");
 
-  messages.forEach(message => {
-    const item = document.createElement("li");
-    item.textContent = message;
-    list.appendChild(item);
-  });
+    messages.forEach(function(message) {
+        const item = document.createElement("li");
+        item.textContent = message;
+        list.appendChild(item);
+    });
 
-  errorsBox.append(heading, list);
-  errorsBox.hidden = false;
-  ticketBox.hidden = true;
+    errorsBox.append(heading, list);
+    errorsBox.hidden = false;
+    ticketBox.hidden = true;
 }
 
+// Check the form when submitted
 form.addEventListener("submit", function(event) {
-  event.preventDefault();
+    event.preventDefault();
 
-  errorsBox.hidden = true;
-  ticketBox.hidden = true;
+    errorsBox.hidden = true;
+    ticketBox.hidden = true;
 
-  const errors = [];
+    const errors = [];
 
-  const firstName = form.elements.firstName.value.trim();
-  const lastName = form.elements.lastName.value.trim();
-  const email = form.elements.email.value.trim();
-  const eventDate = dateInput.value;
-  const type = typeSelect.value;
-  const identity = identityInput.value.trim();
+    const firstName = form.elements.firstName.value.trim();
+    const lastName = form.elements.lastName.value.trim();
+    const email = form.elements.email.value.trim();
+    const eventDate = dateInput.value;
+    const type = typeSelect.value;
+    const identity = identityInput.value.trim();
 
-  if (firstName.length < 2 || firstName.length > 30) {
-    errors.push("Enter a valid first name (2-30 characters).");
-  }
+    // Check first name
+    if (firstName.length < 2 || firstName.length > 30 ||
+        !/^[A-Za-z][A-Za-z '\-]*$/.test(firstName)) {
+        errors.push("Enter a valid first name.");
+    }
 
-  if (lastName.length < 2 || lastName.length > 30) {
-    errors.push("Enter a valid last name (2-30 characters).");
-  }
+    // Check last name
+    if (lastName.length < 2 || lastName.length > 30 ||
+        !/^[A-Za-z][A-Za-z '\-]*$/.test(lastName)) {
+        errors.push("Enter a valid last name.");
+    }
 
-  if (!email || !form.elements.email.validity.valid) {
-    errors.push("Enter a valid email address.");
-  }
+    // Check email
+    if (!email || !form.elements.email.validity.valid) {
+        errors.push("Enter a valid email address.");
+    }
 
-  if (!type) {
-    errors.push("Select Student or Guest.");
-  }
+    // Check type
+    if (!type) {
+        errors.push("Select Student or Guest.");
+    }
 
-  if (!eventDate || eventDate <= getToday()) {
-    errors.push("Choose a future event date.");
-  }
+    // Check date
+    if (!eventDate || eventDate < getTomorrow()) {
+        errors.push("Choose a date later than today.");
+    }
 
-  if (type === "student" && !/^[0-9]{9}$/.test(identity)) {
-    errors.push("Student I# must contain exactly 9 digits.");
-  }
+    // Check Student I# or Guest Access Code
+    if (type === "student") {
+        if (!/^[0-9]{9}$/.test(identity)) {
+            errors.push("Student I# must contain exactly 9 digits.");
+        }
+    }
 
-  if (type === "guest" && identity !== ACCESS_CODE) {
-    errors.push("Access Code must be EVENT131.");
-  }
+    if (type === "guest") {
+        if (identity !== ACCESS_CODE) {
+            errors.push("Access Code must be EVENT131.");
+        }
+    }
 
-  if (errors.length > 0) {
-    showErrors(errors);
-    return;
-  }
+    // Show errors if something is wrong
+    if (errors.length > 0) {
+        showErrors(errors);
+        return;
+    }
 
-  document.querySelector("#ticket-name").textContent =
-    `Name: ${firstName} ${lastName}`;
+    // Create the ticket
+    document.querySelector("#ticket-name").textContent =
+        `Name: ${firstName} ${lastName}`;
 
-  document.querySelector("#ticket-type").textContent =
-    `Type: ${type === "student" ? "Student" : "Guest"}`;
+    document.querySelector("#ticket-type").textContent =
+        `Type: ${type === "student" ? "Student" : "Guest"}`;
 
-  document.querySelector("#ticket-date").textContent =
-    `Event Date: ${eventDate}`;
+    document.querySelector("#ticket-date").textContent =
+        `Event Date: ${eventDate}`;
 
-  document.querySelector("#ticket-email").textContent =
-    `Email: ${email}`;
+    document.querySelector("#ticket-email").textContent =
+        `Email: ${email}`;
 
-  ticketBox.hidden = false;
+    ticketBox.hidden = false;
 
-  form.reset();
-  identityField.hidden = true;
-  identityInput.disabled = true;
+    // Clear the form after creating the ticket
+    form.reset();
+    identityField.hidden = true;
+    identityInput.disabled = true;
+    identityInput.required = false;
 });

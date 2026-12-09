@@ -1,41 +1,49 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Character Card</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Card</title>
 
-  <!-- Social Media Meta -->
-  <meta name="description" content="A JavaScript character card showcasing object properties and methods.">
-  <meta property="og:title" content="Character Card">
-  <meta property="og:description" content="A JavaScript character card showcasing object properties and methods.">
-  <meta property="og:image" content="https://wddbyui.github.io/wdd131/prove/images/swamp-beast.webp">
-  <meta property="og:url" content="https://richardsns.github.io/wdd131/charactercard">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Character Card">
-  <meta name="twitter:description" content="A JavaScript character card showcasing object properties and methods.">
-  <meta name="twitter:image" content="https://wddbyui.github.io/wdd131/prove/images/swamp-beast.webp">
+    <meta name="description" content="A character card showing JavaScript objects and methods.">
 
-  <link rel="stylesheet" href="styles.css">
+    <!-- Social Media Meta Tags -->
+    <meta property="og:title" content="Character Card">
+    <meta property="og:description" content="A character card showing JavaScript objects and methods.">
+    <meta property="og:image" content="https://andejuli.github.io/wdd131/character_card/snortleblat.webp">
+    <meta property="og:url" content="https://YOUR-USERNAME.github.io/wdd131/charactercard/">
+    <meta property="og:type" content="website">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Character Card">
+    <meta name="twitter:description" content="A character card showing JavaScript objects and methods.">
+    <meta name="twitter:image" content="https://andejuli.github.io/wdd131/character_card/snortleblat.webp">
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="character.js" defer></script>
 </head>
+
 <body>
 
-  <div class="card">
-    <img class="image" id="snortblat" src="" alt="snortblat">
-    
-    <div class="name" id="character-name"></div>
-    <div class="stats">
-      <p>Class: <span id="character-class"></span></p>
-      <p>Level: <span id="character-level"></span></p>
-      <p>Health: <span id="character-health"></span></p>
-    </div>
-    <div class="buttons">
-      <button id="attack-btn">⚔️ Attack</button>
-      <button id="levelup-btn">⬆️ Level Up</button>
-    </div>
-  </div>
+    <main class="card">
+        <img class="image" id="character-image"
+            src="https://andejuli.github.io/wdd131/character_card/snortleblat.webp"
+            alt="Swamp Beast Diplomat">
 
-  <script src="character.js"></script>
+        <div class="name" id="character-name"></div>
+
+        <div class="stats">
+            <p>Class: <span id="character-class"></span></p>
+            <p>Level: <span id="character-level"></span></p>
+            <p>Health: <span id="character-health"></span></p>
+        </div>
+
+        <div class="buttons">
+            <button id="attack-btn" type="button">⚔️ Attack</button>
+            <button id="levelup-btn" type="button">⬆️ Level Up</button>
+        </div>
+    </main>
+
 </body>
 </html>

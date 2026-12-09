@@ -1,44 +1,48 @@
+
 const character = {
-  name: "Swamp Beast Diplomat",
-  class: "Diplomat",
-  level: 1,
-  health: 100,
-  image: "snortleblat.webp",
+    name: "Swamp Beast Diplomat",
+    class: "Diplomat",
+    level: 1,
+    health: 100,
+    image: "https://andejuli.github.io/wdd131/character_card/snortleblat.webp",
 
-  attacked() {
-    this.health -= 20;
-    if (this.health <= 0) {
-      this.health = 0;
-      updateDisplay();
-      alert(`${this.name} has died! 💀`);
-      document.getElementById("attack-btn").disabled = true;
-    } else {
-      updateDisplay();
+    attacked() {
+        this.health -= 20;
+
+        if (this.health <= 0) {
+            this.health = 0;
+            document.querySelector("#attack-btn").disabled = true;
+            alert(`${this.name} has died!`);
+        }
+
+        updateDisplay();
+    },
+
+    levelUp() {
+        this.level += 1;
+        updateDisplay();
     }
-  },
-
-  levelUp() {
-    this.level += 1;
-    updateDisplay();
-  }
 };
 
+// Update the character card
 function updateDisplay() {
-  document.getElementById("character-image").src = character.image;
-  document.getElementById("character-image").alt = character.name;
-  document.getElementById("character-name").textContent = character.name;
-  document.getElementById("character-class").textContent = character.class;
-  document.getElementById("character-level").textContent = character.level;
-  document.getElementById("character-health").textContent = character.health;
+    document.querySelector("#character-image").src = character.image;
+    document.querySelector("#character-image").alt = character.name;
+    document.querySelector("#character-name").textContent = character.name;
+    document.querySelector("#character-class").textContent = character.class;
+    document.querySelector("#character-level").textContent = character.level;
+    document.querySelector("#character-health").textContent = character.health;
 }
 
-document.getElementById("attack-btn").addEventListener("click", () => {
-  character.attacked();
+// Attack button
+document.querySelector("#attack-btn").addEventListener("click", function() {
+    character.attacked();
 });
 
-document.getElementById("levelup-btn").addEventListener("click", () => {
-  character.levelUp();
+// Level up button
+document.querySelector("#levelup-btn").addEventListener("click", function() {
+    character.levelUp();
 });
 
-// Initial render
+// Show the character when the page loads
 updateDisplay();

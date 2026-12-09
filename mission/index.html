@@ -1,29 +1,30 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="The mission statement of Brigham Young University-Idaho.">
-    <meta name="author" content="YOUR NAME HERE">
+    <meta name="author" content="Rebecca Jonnakuti">
     <title>BYU-Idaho Mission Statement</title>
     <link rel="stylesheet" href="mission.css">
 </head>
 
 <body>
     <div class="page-frame">
+
         <header class="page-header">
             <h1 class="page-title">Mission Statement</h1>
             <p class="university-name">Brigham Young University-Idaho</p>
 
-            <select>
-                <option>Choose Mode</option>
+            <select id="theme-selector">
+                <option value="light" selected>Light</option>
                 <option value="dark">Dark</option>
-                <option value="light">Light</option>
             </select>
         </header>
 
         <main class="mission-content">
+
             <p class="mission-intro">
                 Brigham Young University-Idaho was founded and is supported and guided by
                 The Church of Jesus Christ of Latter-day Saints. Its mission is to develop
@@ -31,32 +32,41 @@
                 their communities.
             </p>
 
-            <p class="mission-lead-in"><em>The university does this by:</em></p>
+            <p class="mission-lead-in">
+                <em>The university does this by:</em>
+            </p>
 
             <ol class="mission-list">
                 <li>
                     Building testimonies of the restored gospel of Jesus Christ and fostering
                     its principles in a wholesome academic, cultural, and social environment.
                 </li>
+
                 <li>
                     Providing a high-quality education that prepares students of diverse
                     interests and abilities for lifelong learning and employment.
                 </li>
+
                 <li>
                     Serving as many students as possible within resource constraints.
                 </li>
+
                 <li>
                     Delivering education that is affordable for students and the Church.
                 </li>
             </ol>
+
         </main>
 
         <footer class="page-footer">
-            <img class="footer-logo" src="logo.webp" alt="BYU-Idaho logo" width="130">
+            <img class="footer-logo"
+                 src="logo.webp"
+                 alt="BYU-Idaho logo"
+                 width="130">
         </footer>
+
     </div>
 
     <script src="mission.js"></script>
 </body>
 </html>
-```

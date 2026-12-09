@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Image Gallery</title>
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="stylesheet" href="modal.css">
+    <script src="modal.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Gallery</h1>
+    </header>
+
+    <main>
+        <section class="gallery">
+            <figure>
+                <img src="images/book-sm.jpg" alt="Person reading a book">
+            </figure>
+
+            <figure>
+                <img src="images/couch-sm.jpg"
+                    alt="Person sitting on a couch with a phone">
+            </figure>
+
+            <figure>
+                <img src="images/desk-sm.jpg" alt="A work desktop">
+            </figure>
+
+            <figure>
+                <img src="images/keyboard-sm.jpg"
+                    alt="Person typing on a keyboard">
+            </figure>
+
+            <figure>
+                <img src="images/phone-sm.jpg"
+                    alt="Person looking at a phone">
+            </figure>
+
+            <figure>
+                <img src="images/sit-sm.jpg"
+                    alt="Person sitting on a couch">
+            </figure>
+        </section>
+    </main>
+
+    <dialog class="viewer">
+        <button class="close-viewer" aria-label="Close image viewer">X</button>
+        <img src="" alt="">
+    </dialog>
+</body>
+</html>
