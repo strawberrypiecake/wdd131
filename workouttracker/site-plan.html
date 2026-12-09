@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitTrack Site Plan</title>
+
+  <link rel="stylesheet" href="site-plan.css">
+
+  <!-- FitTrack favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230d1b2a'/%3E%3Cpath d='M25 35v30 M35 25v50 M65 25v50 M75 35v30 M35 50h30' stroke='%23e0e1dd' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+
+<body>
+
+<header>
+  <h1>FitTrack Site Plan</h1>
+  <h2>Rebecca Jonnakuti</h2>
+  <h2>WDD 130-03</h2>
+</header>
+
+<main>
+
+  <!-- OVERVIEW -->
+  <hr>
+  <h2>Overview</h2>
+
+  <h3>Purpose</h3>
+  <p>
+    The purpose of FitTrack is to help people keep track of their workouts,
+    monitor their fitness progress, and stay motivated to reach their fitness
+    goals. Users can record their exercises, track sets and repetitions,
+    and view their workout history in one convenient place.
+  </p>
+
+  <h3>Audience</h3>
+  <p>
+    The audience for FitTrack is people who enjoy exercising and want an
+    easy way to organize and track their workouts. This includes beginners,
+    students, and experienced gym members who want to monitor their progress
+    and build healthy exercise habits.
+  </p>
+
+  <!-- DYNAMIC ELEMENTS -->
+  <hr>
+  <h2>Dynamic Elements</h2>
+
+  <p>
+    JavaScript will be used to make FitTrack interactive and allow users
+    to update their workout information. When a user starts a workout,
+    JavaScript will start a timer and allow the user to enter exercises,
+    sets, and repetitions. Users will be able to mark sets as completed
+    and see their workout progress update on the screen.
+  </p>
+
+  <p>
+    JavaScript will also calculate and display workout statistics, such
+    as the number of completed workouts and total exercise time. When a
+    workout is finished, the workout information will be saved in the
+    browser using localStorage so users can view their recent workout
+    history. Buttons and navigation links will allow users to move
+    between the Home, Workout, and Profile pages.
+  </p>
+
+  <!-- BRANDING -->
+  <hr>
+  <h2>Branding</h2>
+
+  <h3>Website Logo</h3>
+
+  <div class="logo">
+    <svg viewBox="0 0 100 100" role="img" aria-label="FitTrack dumbbell logo">
+      <rect width="100" height="100" rx="18" fill="#0d1b2a"/>
+      <g stroke="#e0e1dd" stroke-width="8" stroke-linecap="round">
+        <path d="M25 35v30"/>
+        <path d="M35 25v50"/>
+        <path d="M65 25v50"/>
+        <path d="M75 35v30"/>
+        <path d="M35 50h30"/>
+      </g>
+    </svg>
+    <h3>FitTrack</h3>
+  </div>
+
+  <p>
+    The FitTrack logo uses a simple dumbbell design to represent fitness,
+    exercise, and personal improvement.
+  </p>
+
+  <!-- STYLE GUIDE -->
+  <hr>
+  <h2>Style Guide</h2>
+
+  <h3>Color Palette</h3>
+
+  <p>
+    FitTrack uses dark navy, blue, and soft gray colors to create a clean,
+    modern, and professional fitness website. The colors provide contrast
+    while keeping the design simple and easy to read.
+  </p>
+
+  <p>
+    <a href="https://coolors.co/0d1b2a-1b263b-415a77-778da9-e0e1dd"
+       target="_blank">View the FitTrack Color Palette</a>
+  </p>
+
+  <table class="colors">
+    <tr>
+      <th>Primary</th>
+      <th>Secondary</th>
+      <th>Accent 1</th>
+      <th>Accent 2</th>
+      <th>Background</th>
+    </tr>
+    <tr>
+      <td class="primary"></td>
+      <td class="secondary"></td>
+      <td class="accent1"></td>
+      <td class="accent2"></td>
+      <td class="background"></td>
+    </tr>
+  </table>
+
+  <h3>Typography</h3>
+
+  <h4>Heading Font: Montserrat</h4>
+  <h4>Paragraph Font: Lato, Helvetica, sans-serif</h4>
+
+  <h3>Normal Paragraph Example</h3>
+  <p>
+    FitTrack makes it easier to stay consistent with your fitness routine.
+    Record your workouts, keep track of your exercises, and see how much
+    progress you make over time.
+  </p>
+
+  <h3>Colored Paragraph Example</h3>
+  <p class="colored">
+    Set your fitness goals, track your activity, and keep pushing yourself
+    toward becoming stronger and healthier. Every workout counts!
+  </p>
+
+  <!-- NAVIGATION -->
+  <h3>Navigation</h3>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Workout</a>
+    <a href="#">Profile</a>
+  </nav>
+
+  <!-- SITE MAP -->
+  <hr>
+  <h2>Site Map</h2>
+
+  <div class="sitemap">
+    <div class="sm-home">Home</div>
+    <div class="sm-page2">Workout</div>
+    <div class="sm-page3">Profile</div>
+    <div class="top">&nbsp;</div>
+    <div class="left">&nbsp;</div>
+    <div class="right">&nbsp;</div>
+  </div>
+
+  <!-- CONTENT -->
+  <hr>
+  <h2>Content</h2>
+
+  <h3>Home Page</h3>
+
+  <p>
+    The Home page will be the main dashboard for FitTrack. It will include
+    a navigation menu, a welcome message, and a Start Workout button.
+    Users will be able to see their weekly workout statistics, including
+    the number of workouts completed, total exercise time, and calories
+    burned. A progress chart and recent workout history will help users
+    see their improvements.
+  </p>
+
+  <p>Images for the Home page</p>
+
+  <img src="FitTrack Fitness App Wireframe Mockup.png"
+       alt="FitTrack dashboard and workout website design">
+
+  <h3>Workout Page</h3>
+
+  <p>
+    The Workout page will allow users to record and manage their workouts.
+    Users can select exercises, enter the number of sets and repetitions,
+    and track their workout time. The page will display workout details
+    such as completed sets and exercise duration. An End Workout button
+    will allow users to finish and save their session.
+  </p>
+
+  <p>Images for the Workout page</p>
+
+  <img src="Minimal FitTrack Fitness App Wireframe.png"
+       alt="FitTrack workout tracking interface">
+
+  <h3>Profile Page</h3>
+
+  <p>
+    The Profile page will allow users to view and manage their personal
+    fitness information. It will include their profile details, workout
+    goals, measurement units, and notification preferences. This page
+    will help users customize their FitTrack experience.
+  </p>
+
+  <p>
+    The profile page will use the same navigation and color scheme as
+    the other pages to create a consistent website design.
+  </p>
+
+  <!-- PSEUDOCODE -->
+  <hr>
+  <h2>JavaScript Pseudocode</h2>
+
+  <p>
+    The following pseudocode explains the basic steps JavaScript will
+    follow to make the FitTrack website work.
+  </p>
+
+  <h3>Starting a Workout</h3>
+
+  <pre>
+1. User clicks the Start Workout button.
+2. Open the Workout page.
+3. Set the workout timer to zero.
+4. Start counting the workout time.
+5. Display the current exercise.
+  </pre>
+
+  <h3>Tracking Exercises</h3>
+
+  <pre>
+1. User selects an exercise.
+2. User enters the number of sets and repetitions.
+3. Display the exercise information.
+4. User completes a set.
+5. Click the Complete Set button.
+6. Update the number of completed sets.
+7. Display the updated workout progress.
+  </pre>
+
+  <h3>Finishing a Workout</h3>
+
+  <pre>
+1. User clicks the End Workout button.
+2. Stop the workout timer.
+3. Calculate the total workout time.
+4. Save the workout information in localStorage.
+5. Update the dashboard statistics.
+6. Display the completed workout in recent workouts.
+  </pre>
+
+  <h3>Viewing Progress</h3>
+
+  <pre>
+1. User opens the Home page.
+2. Retrieve saved workout information.
+3. Count the completed workouts.
+4. Calculate the total workout time.
+5. Display the progress chart and statistics.
+  </pre>
+
+  <!-- WIREFRAMES -->
+  <hr>
+  <h2>Wireframes</h2>
+
+  <p>
+    The FitTrack website will have a desktop and mobile layout.
+    Both layouts will include the same main features, but the content
+    will adjust to fit different screen sizes.
+  </p>
+
+  <h3>Desktop Wireframe</h3>
+
+  <p>
+    The desktop layout will have a header with the FitTrack logo and
+    navigation menu. The Home page will display a welcome message,
+    workout progress chart, weekly statistics, and recent workouts.
+    The Workout page will show exercise details, sets, repetitions,
+    a timer, and an End Workout button. The Profile page will display
+    personal information, fitness goals, and settings.
+  </p>
+
+  <img src="FitTrack Fitness App Wireframe Mockup.png"
+       alt="FitTrack desktop website wireframe">
+
+  <h3>Mobile Wireframe</h3>
+
+  <p>
+    The mobile layout will use a smaller screen design. The navigation
+    will be simplified, and the dashboard sections will stack vertically.
+    The progress chart and weekly statistics will appear above recent
+    workouts. The Workout page will place exercise details and the timer
+    in a vertical layout. Profile settings will also stack vertically
+    to make them easier to use on a phone.
+  </p>
+
+  <img src="Minimal FitTrack Fitness App Wireframe.png"
+       alt="FitTrack mobile website wireframe">
+
+</main>
+
+<footer>
+  <p>FitTrack Site Plan | Rebecca Jonnakuti | WDD 130-03</p>
+</footer>
+
+</body>
+</html>
