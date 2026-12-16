@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitTrack | Home</title>
+  <meta name="description" content="FitTrack helps you record workouts, track sets and reps, and watch your fitness progress.">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Montserrat:wght@600;700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+
+  <header class="app-header">
+    <a class="brand" href="#home">
+      <img src="logo.svg" width="36" height="36" alt="FitTrack dumbbell logo">
+      <span>FitTrack</span>
+    </a>
+    <a class="avatar" id="avatar" href="#profile" aria-label="Your profile">A</a>
+  </header>
+
+  <div class="layout">
+    <nav class="app-nav" aria-label="Main navigation">
+      <a href="#home" aria-current="page">Home</a>
+      <a href="#workout">Workout</a>
+      <a href="#profile">Profile</a>
+    </nav>
+
+    <main id="main">
+
+      <!-- HOME VIEW -->
+      <div class="view" id="home">
+
+        <section class="card card-hero" aria-labelledby="welcome-title">
+          <h1 id="welcome-title" tabindex="-1"><span id="greeting">Welcome</span>, <span id="user-name">Athlete</span>!</h1>
+          <p>Let's crush today's workout.</p>
+          <a class="btn btn-light" href="#workout">Start Workout</a>
+        </section>
+
+        <section class="card" aria-labelledby="stats-title">
+          <h2 id="stats-title">Your Stats</h2>
+
+          <div class="tabs" role="group" aria-label="Stats time range">
+            <button type="button" class="tab" data-range="week" aria-pressed="true">This Week</button>
+            <button type="button" class="tab" data-range="month" aria-pressed="false">This Month</button>
+            <button type="button" class="tab" data-range="all" aria-pressed="false">All Time</button>
+          </div>
+
+          <div class="stats" aria-live="polite">
+            <div class="stat">
+              <span class="stat-value" id="stat-workouts">0</span>
+              <span class="stat-label">Workouts</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="stat-time">0 min</span>
+              <span class="stat-label">Total Time</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="stat-calories">0 cal</span>
+              <span class="stat-label">Calories</span>
+            </div>
+          </div>
+
+          <h3 class="chart-title">Minutes per day this week</h3>
+          <div class="chart" id="chart" role="img" aria-label="Bar chart of minutes exercised each day this week"></div>
+          <div class="chart-days" id="chart-days" aria-hidden="true"></div>
+        </section>
+
+        <section class="card" aria-labelledby="recent-title">
+          <h2 id="recent-title">Recent Workouts</h2>
+          <ul class="recent-list" id="recent-list">
+            <li class="empty">No workouts yet. Tap Start Workout to log your first one.</li>
+          </ul>
+        </section>
+
+      </div>
+
+      <!-- WORKOUT VIEW -->
+      <div class="view" id="workout" hidden>
+        <h1 class="page-title" tabindex="-1">Workout</h1>
+
+        <section class="card timer-card" aria-label="Workout timer">
+          <p class="timer" id="timer">00:00</p>
+          <button type="button" class="btn btn-outline" id="pause-btn">Pause</button>
+        </section>
+
+        <section class="card" aria-labelledby="add-title">
+          <h2 id="add-title">Add an exercise</h2>
+
+          <form id="exercise-form" novalidate>
+            <div class="field">
+              <label for="exercise-select">Exercise</label>
+              <select id="exercise-select" name="exercise"></select>
+            </div>
+
+            <div class="field">
+              <label for="sets-input">Sets</label>
+              <input type="number" id="sets-input" name="sets" value="3" min="1" max="10" inputmode="numeric">
+            </div>
+
+            <div class="field">
+              <label for="reps-input">Reps</label>
+              <div class="stepper">
+                <button type="button" class="step-btn" id="reps-minus" aria-label="Decrease reps">&minus;</button>
+                <input type="number" id="reps-input" name="reps" value="15" min="1" max="100" inputmode="numeric">
+                <button type="button" class="step-btn" id="reps-plus" aria-label="Increase reps">+</button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn">Add Exercise</button>
+            <p class="message" id="form-message" role="status"></p>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="list-title">
+          <h2 id="list-title">Current Exercises</h2>
+          <ul class="exercise-list" id="exercise-list">
+            <li class="empty">No exercises yet. Add one above to get started.</li>
+          </ul>
+        </section>
+
+        <section class="card" aria-labelledby="summary-title">
+          <h2 id="summary-title">Workout Summary</h2>
+          <p>Sets Completed: <strong><span id="sets-done">0</span> / <span id="sets-total">0</span></strong></p>
+          <progress id="progress" max="100" value="0" aria-label="Workout progress">0%</progress>
+        </section>
+
+        <button type="button" class="btn btn-wide" id="end-btn">End Workout</button>
+        <p class="message" id="end-message" role="status"></p>
+      </div>
+
+      <!-- PROFILE VIEW -->
+      <div class="view" id="profile" hidden>
+        <h1 class="page-title" tabindex="-1">Your Profile</h1>
+
+        <section class="card profile-top" aria-label="Profile summary">
+          <div class="avatar avatar-lg" id="avatar-large" aria-hidden="true">A</div>
+          <div>
+            <p class="profile-name" id="profile-name">Athlete</p>
+            <p class="profile-since">Member since <span id="member-since">today</span></p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="settings-title">
+          <h2 id="settings-title">Settings</h2>
+
+          <form id="profile-form" novalidate>
+            <div class="field">
+              <label for="name-input">Name</label>
+              <input type="text" id="name-input" name="name" maxlength="20" autocomplete="given-name">
+            </div>
+
+            <div class="field">
+              <label for="goal-select">Workout goal</label>
+              <select id="goal-select" name="goal">
+                <option value="Build strength">Build strength</option>
+                <option value="Lose weight">Lose weight</option>
+                <option value="Improve endurance">Improve endurance</option>
+                <option value="Stay active">Stay active</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="units-select">Units</label>
+              <select id="units-select" name="units">
+                <option value="lbs">lbs</option>
+                <option value="kg">kg</option>
+              </select>
+            </div>
+
+            <div class="field field-check">
+              <input type="checkbox" id="notify-check" name="notifications">
+              <label for="notify-check">Workout reminders</label>
+            </div>
+
+            <button type="submit" class="btn">Save Profile</button>
+            <p class="message" id="profile-message" role="status"></p>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="data-title">
+          <h2 id="data-title">Your Data</h2>
+          <p>Your workouts are saved in this browser only. Resetting removes your history and profile.</p>
+          <button type="button" class="btn btn-outline" id="reset-btn">Reset All Data</button>
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="app-footer">
+    <p>FitTrack Site Plan | Rebecca Jonnakuti | WDD 130-03</p>
+  </footer>
+
+</body>
+</html>
